@@ -1,0 +1,52 @@
+{
+  "products": [
+    {
+      "name": "Áo khoác Uniqlo U",
+      "image": "https://tronhouse.com/assets/data/editor/source/nhung-cach-chup-hinh-quan-ao-duoc-uu-chuong-nhat/chup-hinh-sang-tao-1.jpg",
+      "price": 900000,
+      "oldprice": 1300000,
+      "email": "123@gmailc.om",
+      "id": 5
+    },
+    {
+      "name": "Áo khoác Uniqlo U",
+      "image": "https://www.celio.com/dw/image/v2/BGBR_PRD/on/demandware.static/-/Sites-celio-master/default/dwac4d8207/hi-res/169945-212-JUDENSHERP_BRUT-WEB3-1.jpg?sw=862&sh=1108&q=85",
+      "price": 900000,
+      "oldprice": 1300000,
+      "email": "12@gmail.com",
+      "id": 6
+    },
+    {
+      "name": "Laptop Lenovo ThinkPad X3",
+      "image": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/450710/item/goods_01_450710.jpg",
+      "price": 19000000,
+      "oldprice": 26000000,
+      "email": "nguyen1a@gmail.com",
+      "id": 7
+    },
+    {
+      "name": "Laptop Lenovo ThinkPad X3",
+      "image": "https://a.scdn.gr/images/sku_images/076059/76059212/20230516111105_2ba58b82.jpeg",
+      "price": 17000000,
+      "oldprice": 25000000,
+      "email": "thanh13@gmail.com",
+      "id": 8
+    },
+    {
+      "name": "Laptop Lenovo ThinkPad X3",
+      "image": "https://a.scdn.gr/images/sku_images/076059/76059212/20230516111105_2ba58b82.jpeg",
+      "price": 11000000,
+      "oldprice": 20000000,
+      "email": "thanh13@gmail.com",
+      "id": 9
+    },
+    {
+      "name": "Laptop Lenovo ThinkPad X3",
+      "image": "https://a.scdn.gr/images/sku_images/076059/76059212/20230516111105_2ba58b82.jpeg",
+      "price": 1100000,
+      "oldprice": 20000000,
+      "email": "thanh13@gmail.com",
+      "id": 10
+    }
+  ]
+}
