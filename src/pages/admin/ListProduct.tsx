@@ -2,10 +2,12 @@ import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query'
 import axios from 'axios'
 import type { IProduct } from '../../types/product'
 import { Table, Button, Popconfirm, message } from 'antd';
+import { useNavigate } from 'react-router-dom';
 // type Props = {}
 
 const ListProduct = () => {
     const queryclient = useQueryClient()
+    const nav = useNavigate()
   const {data,isLoading,isError} = useQuery<IProduct[]>({
     queryKey: ["AllProduct"],
     queryFn: async ()=>{
@@ -57,17 +59,23 @@ const columns = [
     },
     {
         title: 'Action',
-        key: 'action',
-        render: (_: any, record: IProduct) => (
-            <Popconfirm
-                title="Delete product"
-                description="Bạn có chắc muốn xóa?"
-                onConfirm={() => deleteMutation.mutate(record.id)}
-                okText="Yes"
-                cancelText="No"
-            >
-                <Button danger>Delete</Button>
-            </Popconfirm>
+        dataIndex: 'id',
+        key: 'id',
+        render: (id: number) => (
+          <div className='flex gap-2'>
+            <Button onClick={() => nav(`/admin/products/${id}`)}>
+              Sửa
+            </Button>          
+          <Popconfirm
+              title="Delete product"
+              description="Bạn có chắc muốn xóa?"
+              onConfirm={() => deleteMutation.mutate(id)}
+              okText="Yes"
+              cancelText="No"
+          >
+              <Button danger>Delete</Button>
+          </Popconfirm>
+          </div>
         ),
     },
 ];

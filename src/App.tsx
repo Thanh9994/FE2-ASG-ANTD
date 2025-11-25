@@ -9,6 +9,7 @@ import AddProduct from "./pages/admin/AddProduct"
 import Cart from "./pages/Cart"
 import DetailPage from "./pages/DetailPage"
 import ClientProduct from "./pages/ClientProduct"
+import EditProduct from "./pages/admin/EditProduct"
 
 function App() {
   const router = useRoutes([
@@ -22,7 +23,8 @@ function App() {
     {path:'/admin',Component:AdminLayout,children:[
       {path:'',Component:Dashboard},
       {path:'products',Component:ListProduct},
-      {path:'products/add',Component:AddProduct}
+      {path:'products/add',Component:AddProduct},
+      {path:'products/:id',Component:EditProduct},
     ]}
   ]) 
   return router
