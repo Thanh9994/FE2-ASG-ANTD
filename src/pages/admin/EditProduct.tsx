@@ -1,13 +1,13 @@
 import { Button, Form, Input, InputNumber, message} from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
-import { useParams } from 'react-router-dom';
-import type { IProduct } from '../../types/product';
+import { useNavigate, useParams } from 'react-router-dom';
+import type { IProduct } from '../../types/interface';
 
 
 const EditProduct = () => {
     const {id} = useParams()
-    const [form] = Form.useForm();
+    const nav = useNavigate()
     const queryclient = useQueryClient()
      const { data: product, isLoading } = useQuery<IProduct>({
         queryKey: ['product', id],
@@ -17,12 +17,8 @@ const EditProduct = () => {
         },
     })
 
-    if (product) {
-        form.setFieldsValue(product);
-    }
-
     const mutation = useMutation({
-        mutationFn: async(productdata)=>{
+        mutationFn: async(productdata: IProduct)=>{
            const {data} = await axios.put(`http://localhost:3000/products/${id}`,productdata)
             return data
         },
@@ -35,7 +31,8 @@ const EditProduct = () => {
                 item.id === Product.id ? Product : item
                 );
             })
-        },
+            nav('/admin/products')
+        },  
         onError:()=>{
             message.error("sửa thất bại thất bại")
         }
@@ -50,9 +47,9 @@ const EditProduct = () => {
     <div>   
         <h1 className='text-2xl font-bold text-center m-4'>Sửa sản phẩm</h1>
       <Form 
-        form={form}
         labelCol={{ flex: '110px' }}
         onFinish={onFinish}
+        initialValues={product}
         >
         <Form.Item label="Tên sản phẩm" name="name"
         rules={[

@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query'
 import axios from 'axios'
-import type { IProduct } from '../../types/product'
+import type { IProduct } from '../../types/interface'
 import { Table, Button, Popconfirm, message } from 'antd';
 import { useNavigate } from 'react-router-dom';
 // type Props = {}
@@ -63,7 +63,7 @@ const columns = [
         key: 'id',
         render: (id: number) => (
           <div className='flex gap-2'>
-            <Button onClick={() => nav(`/admin/products/${id}`)}>
+            <Button color="primary" variant="solid" onClick={() => nav(`/admin/products/${id}`)}>
               Sửa
             </Button>          
           <Popconfirm
@@ -73,7 +73,7 @@ const columns = [
               okText="Yes"
               cancelText="No"
           >
-              <Button danger>Delete</Button>
+              <Button danger >Delete</Button>
           </Popconfirm>
           </div>
         ),

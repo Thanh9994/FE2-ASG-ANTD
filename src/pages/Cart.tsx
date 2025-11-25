@@ -1,4 +1,44 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import  { message } from 'antd';
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import type { ICart } from "../types/interface";
+import '../App.css'
+
+
 const Cart = () => {
+    const queryclient = useQueryClient()
+    const navigate = useNavigate()
+    const { data, isLoading, isError } = useQuery<ICart[]>({
+        queryKey: ["AllCart"],
+        queryFn: async () => {
+            const { data } = await axios.get("http://localhost:3000/cart");
+            return data;
+        },
+        refetchOnWindowFocus: false,
+    });
+
+    const deleteMutation = useMutation({
+        mutationFn: async (id: number) => {
+        await axios.delete(`http://localhost:3000/cart/${id}`)
+        },
+        onSuccess: () => {
+        message.success('Xóa Thành Công')
+        queryclient.invalidateQueries({ queryKey: ["AllCart"] })
+        }
+    })
+
+    const upQtity = useMutation({
+        mutationFn: ({ id, quantity }:{ id: number; quantity: number }) => 
+            axios.patch(`http://localhost:3000/cart/${id}`, {quantity }),
+        onSuccess: () => queryclient.invalidateQueries({ queryKey: ["AllCart"] })
+    })
+
+    const handleDown = (item: ICart) => item.quantity > 1 && upQtity.mutate({id: item.id, quantity: item.quantity - 1}); 
+    const handleUp = (item: ICart) => upQtity.mutate({id: item.id, quantity: item.quantity + 1}); 
+    
+    if (isLoading) return <>Loading</>
+    if (isError) return <>Lỗi......</>
   return (
     <div>
         <section className="py-10 bg-white">
@@ -17,77 +57,44 @@ const Cart = () => {
                     
                     {/* KHỐI 1: DANH SÁCH SẢN PHẨM */}
                     <div className="lg:w-2/3 space-y-6">
-                        
-                        {/* SẢN PHẨM 1: Tối ưu Responsive */}
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-4">
-                            {/* Thông tin sản phẩm */}
-                            <div className="flex items-start sm:items-center gap-4">
-                                <img className="w-20 h-20 object-cover rounded" src="/images/Gradient.png" alt="Gradient Graphic T-shirt"/>
-                                <div>
-                                    <p className="font-semibold text-lg">Gradient Graphic T-shirt</p>
-                                    <p className="text-sm text-gray-500">Size: Large, Color: White</p>
-                                    <p className="font-bold text-base mt-1">$145</p>
+                        {data?.map((item) => (
+                            <div key={item.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-4">
+                                
+                                {/* Thông tin sản phẩm */}
+                                <div className="flex items-start sm:items-center gap-4">
+                                    <img className="w-20 h-20 object-cover rounded" src={item.image} alt={item.name} />
+                                    <div>
+                                        <p className="font-semibold text-lg">{item.name}</p>
+                                        <p className="text-sm text-gray-500">
+                                            Size: 
+                                        </p>
+                                        <p className="font-bold text-base mt-1">${item.price.toLocaleString()}₫</p>
+                                    </div>
                                 </div>
-                            </div>
-                            
-                            {/* Số lượng & Xóa (Xếp xuống dòng trên Mobile) */}
-                            <div className="flex items-center justify-between w-full sm:w-auto mt-4 sm:mt-0 gap-4">
-                                <div className="flex items-center border rounded-full">
-                                    <button className="px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-l-full">-</button>
-                                    <span className="px-3 text-sm">1</span>
-                                    <button className="px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-r-full">+</button>
-                                </div>
-                                <button className="text-red-500 hover:text-red-700">
-                                    <svg className="w-7 h-7" fillRule="nonzero" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586l-1.293-1.293z" clipRule="evenodd" fillRule="evenodd"></path></svg>
-                                </button>
-                            </div>
-                        </div>
 
-                        {/* SẢN PHẨM 2 */}
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-4">
-                            <div className="flex items-start sm:items-center gap-4">
-                                <img className="w-20 h-20 object-cover rounded" src="/images/Checkered.png" alt="Checkered Shirt"/>
-                                <div>
-                                    <p className="font-semibold text-lg">Checkered Shirt</p>
-                                    <p className="text-sm text-gray-500">Size: Medium, Color: Red</p>
-                                    <p className="font-bold text-base mt-1">$180</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center justify-between w-full sm:w-auto mt-4 sm:mt-0 gap-4">
-                                <div className="flex items-center border rounded-full">
-                                    <button className="px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-l-full">-</button>
-                                    <span className="px-3 text-sm">1</span>
-                                    <button className="px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-r-full">+</button>
-                                </div>
-                                <button className="text-red-500 hover:text-red-700">
-                                    <svg className="w-7 h-7" fillRule="nonzero" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586l-1.293-1.293z" clipRule="evenodd" fillRule="evenodd"></path></svg>
-                                </button>
-                            </div>
-                        </div>
+                                {/* Số lượng & Xóa */}
+                                <div className="flex items-center justify-between w-full sm:w-auto mt-4 sm:mt-0 gap-4">
+                                    <div className="flex items-center border rounded-full">
+                                        <button onClick={() => handleDown(item)}  className="px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-l-full">-</button>
+                                        <span className="px-3 text-sm">{item.quantity}</span>
+                                        <button onClick={() => handleUp(item)}  className="px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-r-full">+</button>
+                                    </div>
 
-                        {/* SẢN PHẨM 3 */}
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-4">
-                            <div className="flex items-start sm:items-center gap-4">
-                                <img className="w-20 h-20 object-cover rounded" src="/images/Skinny.png" alt="Skinny Fit Jeans"/>
-                                <div>
-                                    <p className="font-semibold text-lg">Skinny Fit Jeans</p>
-                                    <p className="text-sm text-gray-500">Size: Large, Color: Blue</p>
-                                    <p className="font-bold text-base mt-1">$240</p>
+                                    {/* Nút Delete */}
+                                    <button onClick={() => deleteMutation.mutate(item.id)} className="text-red-500 hover:text-red-700">
+                                        <svg className="w-7 h-7" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fillRule="evenodd" clipRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 
+                                            1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 
+                                            001.414-1.414L11.414 10l1.293-1.293a1 1 0 
+                                            00-1.414-1.414L10 8.586 8.707 7.293z" />
+                                        </svg>
+                                    </button>
                                 </div>
+
                             </div>
-                            <div className="flex items-center justify-between w-full sm:w-auto mt-4 sm:mt-0 gap-4">
-                                <div className="flex items-center border rounded-full">
-                                    <button className="px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-l-full">-</button>
-                                    <span className="px-3 text-sm">1</span>
-                                    <button className="px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-r-full">+</button>
-                                </div>
-                                <button className="text-red-500 hover:text-red-700">
-                                    <svg className="w-7 h-7" fillRule="nonzero" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586l-1.293-1.293z" clipRule="evenodd" fillRule="evenodd"></path></svg>
-                                </button>
-                            </div>
-                        </div>
+                        ))}
                         
-                        </div>
+                    </div>
 
                     {/* KHỐI 2: TÓM TẮT ĐƠN HÀNG (GIỮ NGUYÊN) */}
                     <div className="lg:w-1/3 p-6 border rounded-lg shadow-sm bg-gray-50">
@@ -116,8 +123,18 @@ const Cart = () => {
                             <button className="bg-black text-white px-4 py-2 rounded-r-md font-semibold hover:bg-gray-800 transition duration-300 text-sm">Apply</button>
                         </div>
 
-                        <button className="w-full bg-black text-white py-3 rounded-md font-semibold hover:bg-gray-800 transition duration-300 text-lg">
-                            Go to Checkout
+                        {/* <button className="w-full bg-black text-white py-3 rounded-md font-semibold hover:bg-gray-800 transition duration-300 text-lg"> */}
+                        <button type="button" className="btn">
+                            <strong>Go to Checkout</strong>
+                            <div id="container-stars">
+                            <div id="stars"></div>
+                            </div>
+
+                            <div id="glow">
+                            <div className="circle"></div>
+                            <div className="circle"></div>
+                            </div>
+                            
                         </button>
                     </div>
                 </div>

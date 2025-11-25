@@ -1,7 +1,8 @@
 import { useNavigate, useParams } from 'react-router-dom'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import axios from 'axios'
-import type { IProduct } from '../types/product'
+import type { IProduct } from '../types/interface'
+import { message } from 'antd'
 
 const DetailPage = () => {
   const { id } = useParams<{ id: string }>()
@@ -17,6 +18,28 @@ const DetailPage = () => {
     refetchOnWindowFocus: false,    
   })
 
+  const addToCart = useMutation({
+    mutationFn: async (newItem: IProduct) => {
+        const {data: cart} = await axios.get('http://localhost:3000/cart');
+
+        const quanlity = cart.find((p: IProduct) => p.id === newItem.id);
+
+        if(quanlity) {
+            return await axios.patch(`http://localhost:3000/cart/${newItem.id}`, {
+                quantity: quanlity.quantity + 1
+            })
+        }
+
+        return await axios.post('http://localhost:3000/cart',{
+            ...newItem,
+            quantity: 1
+        })
+    }, onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ["AllCart"]})
+        message.success('Đã thêm vào giỏ hàng!')
+    }
+  })
+
   const allProducts = queryClient.getQueryData<IProduct[]>(["AllProduct"]) || []
 
   if (isLoading) return <div>Loading...</div>
@@ -28,7 +51,7 @@ const DetailPage = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 <div className="text-sm text-gray-500 mb-6">
-                    <a href="#" className="hover:underline">Home</a> &gt; 
+                    <a href="/" className="hover:underline">Home</a> &gt; 
                     <a href="#" className="hover:underline">Shop</a> &gt; 
                     <a href="#" className="hover:underline">Men</a> &gt; 
                     <span className="font-semibold text-gray-800">{product.name}</span>
@@ -57,8 +80,8 @@ const DetailPage = () => {
                         </div>
 
                         <div className="flex items-center mb-6 border-b border-gray-200 pb-6">
-                            <span className="text-3xl font-bold text-gray-900 mr-3">{product.price?.toLocaleString()}₫</span>
-                            <span className="text-xl line-through text-gray-400 mr-4">{product.oldprice?.toLocaleString()}₫</span>
+                            <span className="text-3xl font-bold text-gray-900 mr-3">{product.price.toLocaleString()}₫</span>
+                            <span className="text-xl line-through text-gray-400 mr-4">{product.oldprice.toLocaleString()}₫</span>
                             <span className="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">-40%</span>
                         </div>
 
@@ -98,7 +121,7 @@ const DetailPage = () => {
                                 <button className="px-4 py-2 text-xl text-gray-600 hover:bg-gray-100 rounded-r">+</button>
                             </div>
                             
-                            <button className="flex-1 bg-black text-white py-3 rounded font-semibold hover:bg-gray-800 transition duration-300 text-lg">
+                            <button className="flex-1 bg-black text-white py-3 rounded font-semibold hover:bg-gray-800 transition duration-300 text-lg" onClick={() => addToCart.mutate(product)}>
                                 Add to Cart
                             </button>
                         </div>

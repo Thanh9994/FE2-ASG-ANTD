@@ -1,4 +1,4 @@
-import type { IProduct } from '../types/product'
+import type { IProduct } from '../types/interface'
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';

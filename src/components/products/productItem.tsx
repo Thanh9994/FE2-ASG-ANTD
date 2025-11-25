@@ -1,5 +1,5 @@
 import React from 'react'
-import type { IProduct } from '../../types/product'
+import type { IProduct } from '../../types/interface'
 
 type Props = {
     product:IProduct,
