@@ -32,7 +32,7 @@ const Home = () => {
       <Category/>
       <div className="max-w-7xl mx-auto mt-6">
         <h1 className="text-center text-6xl font-medium my-[60px]">NEW ARRIVALS</h1>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-5" >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5" >
           {data&&data.slice(0,4).map(item=>(
             <div key={item.id} className="bg-white p-4 rounded shadow hover:shadow-lg transition cursor-pointer" onClick={() => navigate(`/detail/${item.id}`)}>          
               <img src={item.image} className="w-full h-70 object-cover rounded mb-4"/>
@@ -62,7 +62,7 @@ const Home = () => {
           </a>
         </div>
         <h1 className="text-center text-6xl font-bold my-15">TOP SELLING</h1>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
           {data&&[...data].sort((a, b) => Number(a.price) - Number(b.price)).map((item)=>(
             <div key={item.id} className="bg-white p-4 rounded shadow hover:shadow-lg transition" onClick={() => navigate(`/detail/${item.id}`)}>          
               <img src={item.image} className="w-full h-70 aspect-4/3 object-cover rounded mb-4"/>
