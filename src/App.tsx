@@ -13,9 +13,7 @@ import EditProduct from "./pages/admin/EditProduct"
 import NotFound from "./pages/404"
 import { useEffect, useState } from "react"
 import { Splash } from "./layouts/Splash"
-import { Login } from "./pages/Auth.uesr.tsx/Login"
-import { Register } from "./pages/Auth.uesr.tsx/Register"
-import { Welcome } from "./pages/Auth.uesr.tsx/Welcome"
+import { AuthRouter } from "./pages/Auth.uesr.tsx/AuthRouter"
 
 
 function App() {
@@ -42,11 +40,7 @@ function App() {
       {path:'detail/:id',Component:DetailPage},
       {path:'category',Component:Category},
       {path:'cart',Component:Cart},
-      {path:'welcome',Component:Welcome,},
-      {path:'login',Component:Login},
-      {path:'register',Component:Register},
-   
-      
+      {path:'auth/*',Component: AuthRouter}      
     ]},
     {path:'/admin',Component:AdminLayout,children:[
       {path:'',Component:Dashboard},

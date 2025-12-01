@@ -119,7 +119,7 @@ const ClientProduct = () => {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 my-10 ">
+                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 my-10 ">
                         {data&& data.map(p => (
                             <div key={p.id} className="bg-white p-4 rounded shadow hover:shadow-lg transition" onClick={() => navigate(`/detail/${p.id}`)}>
                             <img src={p.image} className="w-full h-75 object-contain rounded mb-4" />
