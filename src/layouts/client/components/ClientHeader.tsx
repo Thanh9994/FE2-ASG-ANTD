@@ -169,7 +169,9 @@ const ClientHeader = () => {
                                 <CartIcon />
                             </a>
                             <div className='p-1'>
+                                <a href='/welcome'  aria-label="User">
                                 <UserIcon />
+                                </a>
                             </div>
                         </div>
                     </div>

@@ -18,7 +18,7 @@ const Home = () => {
       const {data} = await axios.get("http://localhost:3000/products")
       return data
     },
-    // initialData: () => queryClient.getQueryData<IProduct[]>(["AllProduct"]),
+    initialData: () => queryClient.getQueryData<IProduct[]>(["AllProduct"]),
     refetchOnWindowFocus: false,
     // staleTime: 24 * 60 * 1000,
   })
@@ -98,7 +98,7 @@ const Home = () => {
         {data && data.slice(0, 5).map(item => (
           <div
             key={item.id}
-            className="card relative cursor-pointer w-full aspect-[4/5]"
+            className="card relative cursor-pointer w-full aspect-4/5"
             onClick={() => navigate(`/detail/${item.id}`)}
           >
             <div className="bg"></div>
